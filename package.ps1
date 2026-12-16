@@ -40,17 +40,10 @@ if (Test-Path $zipPath) {
     Remove-Item -LiteralPath $zipPath -Force
 }
 
+$paths = @($files | ForEach-Object { Join-Path $staging $_ })
+Compress-Archive -Path $paths -DestinationPath $zipPath -Force
+
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
-try {
-    foreach ($name in $files) {
-        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
-            $zip, (Join-Path $staging $name), $name,
-            [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
-    }
-} finally {
-    $zip.Dispose()
-}
 
 $check = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
 try {
