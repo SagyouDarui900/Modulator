@@ -1,3 +1,4 @@
+--information:Modulator v1.2 by 🈂️行
 --label:画面効果
 --track@scale_val:スケール,0.25,100.0,5.0,0.1
 --track@drawing_val:描画数,0,100,10,1
@@ -14,6 +15,10 @@
 local modulator = obj.module("Modulator")
 if not modulator then
     error("Modulator.mod2 が見つかりませんでした。スクリプトフォルダを確認してください。")
+end
+
+-- obj.getpixeldata / obj.putpixeldata は AviUtl2 2.00 beta13 以降
+if not obj.getpixeldata or not obj.putpixeldata then
     return
 end
 
